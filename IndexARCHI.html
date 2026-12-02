@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Architecture des Ordinateurs I: Revision Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#14213d;--mute:#5b6478;--line:#d9deea;--th:#0f766e;--thbg:#e3f4f1;--pr:#4338ca;--prbg:#eceafd;--mark:#ffe27a;--code:#eef1f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--card:#18203a;--ink:#e8ecf7;--mute:#9aa4bd;--line:#2c3656;--th:#4fd1c0;--thbg:#12302f;--pr:#9aa0ff;--prbg:#232552;--mark:#6b5a12;--code:#222c4d}}
+:root[data-theme="dark"]{--bg:#0f1524;--card:#18203a;--ink:#e8ecf7;--mute:#9aa4bd;--line:#2c3656;--th:#4fd1c0;--thbg:#12302f;--pr:#9aa0ff;--prbg:#232552;--mark:#6b5a12;--code:#222c4d}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+header{max-width:900px;margin:0 auto;padding:36px 20px 8px}
+h1{font:700 clamp(28px,5vw,42px)/1.15 Literata,Georgia,serif;margin:0 0 10px}
+header p{color:var(--mute);margin:0;max-width:62ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px}
+.stat b{font-size:18px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:18px}
+nav div{max-width:900px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav button{font:600 14px "IBM Plex Sans",sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer}
+nav button[aria-selected="true"].t{background:var(--th);border-color:var(--th);color:#fff}
+nav button[aria-selected="true"].p{background:var(--pr);border-color:var(--pr);color:#fff}
+nav button[aria-selected="true"].c{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.prog{margin-left:auto;font-size:13px;color:var(--mute)}
+main{max-width:900px;margin:0 auto;padding:18px 20px 60px}
+section{display:none}section.on{display:block}
+h2{font:700 24px Literata,Georgia,serif;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-left-width:6px;border-radius:10px;margin-bottom:10px}
+section.th details{border-left-color:var(--th)}section.pr details{border-left-color:var(--pr)}
+summary{cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--mute);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+.ttl{font-weight:600}
+.freq{flex:none;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.th .freq{background:var(--thbg);color:var(--th)}.pr .freq{background:var(--prbg);color:var(--pr)}
+.body{padding:2px 18px 16px;border-top:1px dashed var(--line)}
+.body p{margin:10px 0}
+.seen{font-size:13px;color:var(--mute)}
+.ans{background:var(--code);border-radius:8px;padding:10px 14px;margin:10px 0}
+.ans b.l{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.key{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:600}
+code{background:var(--code);padding:1px 6px;border-radius:5px;font:500 14px ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}th{background:var(--code)}
+.wrap{overflow-x:auto}
+label.done{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px;color:var(--mute);cursor:pointer}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.formula{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.formula h3{margin:0 0 6px;font-size:16px}
+@media (max-width:560px){summary{flex-wrap:wrap}.freq{order:-1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Architecture des Ordinateurs I: what keeps coming back</h1>
+<p>Built from your 6 papers (Devoir 2021, Mid-term 2021, Final 23/24, Final 24/25, Final 25/26, Test 1 with 3 subjects) plus the exercises we solved together. Open a topic, try it first, then check the answer.</p>
+<div class="stats"><span class="stat"><b>10</b> theory topics</span><span class="stat"><b>4</b> practical topics</span><span class="stat">Frequency = papers where it appeared (out of 6)</span></div>
+</header>
+<nav><div role="tablist">
+<button class="t" role="tab" aria-selected="true" data-tab="th">Theory</button>
+<button class="p" role="tab" aria-selected="false" data-tab="pr">Practical</button>
+<button class="c" role="tab" aria-selected="false" data-tab="cs">Cheat sheet</button>
+<span class="prog" id="prog">0 reviewed</span></div></nav>
+<main>
+
+<section id="th" class="th on">
+<h2>Theory questions</h2>
+<p class="sub">Sorted from most to least frequent. Each answer is short enough to write in an exam.</p>
+
+<details><summary><span class="ttl">Memory ranking and volatility</span><span class="freq">4 of 6</span></summary><div class="body">
+<p class="seen">Mid-term 21, Final 23/24, Final 25/26, Test 1 (all subjects)</p>
+<div class="ans"><b class="l">Ranking by increasing access time</b><span class="key">Registers &lt; Cache L1 &lt; Cache L2 &lt; RAM &lt; Disk</span></div>
+<div class="ans"><b class="l">Which is volatile?</b>Registers, L1, L2 and RAM are <b>all volatile</b> (data lost without power). Non-volatile: ROM, disk, SSD.</div>
+<div class="ans"><b class="l">Cache vs register (23/24)</b>Common: both are very fast memories. Different: a register is inside the CPU and used by name in instructions; the cache sits between CPU and RAM and is managed by the hardware.</div>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+
+<details><summary><span class="ttl">Abbreviations</span><span class="freq">4 of 6</span></summary><div class="body">
+<p class="seen">Devoir 21, Mid-term 21, Final 23/24, Test 1</p>
+<table><tr><th>Short</th><th>Meaning</th></tr>
+<tr><td>CPU</td><td>Central Processing Unit</td></tr><tr><td>RAM</td><td>Random Access Memory</td></tr>
+<tr><td>ROM</td><td>Read-Only Memory</td></tr><tr><td>MMU</td><td>Memory Management Unit</td></tr>
+<tr><td>CPI</td><td>Cycles Per Instruction</td></tr><tr><td>MIPS</td><td>Million Instructions Per Second</td></tr>
+<tr><td>RISC / CISC</td><td>Reduced / Complex Instruction Set Computer</td></tr>
+<tr><td>Hz</td><td>Hertz (1 cycle per second)</td></tr>
+<tr><td>CS with a bar</td><td>Chip Select, active low (selected when 0)</td></tr></table>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+
+<details><summary><span class="ttl">Clock: pulses per second</span><span class="freq">3 of 6</span></summary><div class="body">
+<p class="seen">Devoir 21, Final 23/24, Test 1 (4.5 MHz / 2.5 MHz)</p>
+<div class="ans"><b class="l">Rule</b><span class="key">1 MHz = 10⁶ pulses/s, 1 GHz = 10⁹ pulses/s</span><br>2.5 MHz = 2 500 000 pulses/s. 4.5 MHz = 4 500 000. 2.5 GHz = 2.5 × 10⁹.</div>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+
+<details><summary><span class="ttl">EU, BIU and the 6-byte queue</span><span class="freq">3 of 6</span></summary><div class="body">
+<p class="seen">Mid-term 21, Final 23/24, Final 25/26</p>
+<div class="ans"><b class="l">Answer</b>Two units: <b>EU</b> (Execution Unit) and <b>BIU</b> (Bus Interface Unit). The queue is <span class="key">6 bytes because the longest 8086 instruction is 6 bytes</span>. The BIU also prefetches while the EU executes.</div>
+<p>Flow: Memory → BIU → queue → decoder (in the EU) → ALU/registers.</p>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+
+<details><summary><span class="ttl">Address and data: same time or one after the other?</span><span class="freq">3 of 6</span></summary><div class="body">
+<p class="seen">Devoir 21, Mid-term 21, Final 25/26</p>
+<div class="ans"><b class="l">Answer</b><span class="key">One after the other</span>, because the bus is <b>multiplexed</b>: pins AD0 to AD15 carry the address first (T1, latched with ALE), then the data. This saves pins (40 in total).</div>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+
+<details><summary><span class="ttl">Bus directions</span><span class="freq">2 of 6</span></summary><div class="body">
+<p class="seen">Mid-term 21, Test 1</p>
+<div class="ans"><b class="l">Answer</b>Data bus: <b>bidirectional</b> (read and write). Address bus: <b>unidirectional</b>, CPU → memory (only the CPU chooses the location). Control bus: mostly CPU → memory.</div>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+
+<details><summary><span class="ttl">Segment registers and their role</span><span class="freq">2 of 6</span></summary><div class="body">
+<p class="seen">Mid-term 21, Final 25/26</p>
+<div class="ans"><span class="key">CS</span> code segment, <span class="key">DS</span> data segment, <span class="key">SS</span> stack segment, <span class="key">ES</span> extra segment. Each holds the segment number (base) of its segment.</div>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+
+<details><summary><span class="ttl">8086 general registers and pin count</span><span class="freq">2 of 6</span></summary><div class="body">
+<p class="seen">Devoir 21, Final 23/24</p>
+<div class="ans"><b class="l">Registers</b>AX, BX, CX, DX: 16 bits each, split into AH/AL, BH/BL, CH/CL, DH/DL (8 bits).</div>
+<div class="ans"><b class="l">Pins</b>40 in total. <span class="key">20 pins for address and data</span>: AD0 to AD15 plus A16 to A19.</div>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+
+<details><summary><span class="ttl">CISC vs RISC</span><span class="freq">1 of 6</span></summary><div class="body">
+<p class="seen">Devoir 21</p>
+<div class="ans"><b>CISC:</b> many complex instructions, variable length, several cycles each, few registers (8086, x86).<br><b>RISC:</b> few simple instructions, fixed length, about 1 cycle each, many registers, easy pipelining (ARM, MIPS).</div>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+
+<details><summary><span class="ttl">Role of the ALU and the decoder</span><span class="freq">1 of 6</span></summary><div class="body">
+<p class="seen">Mid-term 21</p>
+<div class="ans"><b>ALU:</b> performs arithmetic and logic operations and updates the flags.<br><b>Decoder:</b> reads the binary instruction from the queue and decodes it into an operation.</div>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+</section>
+
+<section id="pr" class="pr">
+<h2>Practical questions</h2>
+<p class="sub">These carry most of the points. The same few templates return every year with new numbers.</p>
+
+<details><summary><span class="ttl">Modified 8086 architecture (registers n bits, address bus m lines)</span><span class="freq">5 of 6</span></summary><div class="body">
+<p class="seen">Devoir 21, Mid-term 21 (Ex 3), Final 23/24 (Ex 2), Final 24/25 (Ex 1), Final 25/26 (Ex 2)</p>
+<div class="wrap"><table><tr><th>Asked</th><th>Formula</th><th>Example: n = 8, m = 14</th></tr>
+<tr><td>Physical address size</td><td>= address bus width</td><td>14 bits</td></tr>
+<tr><td>Min / max physical</td><td>0 / 2ᵐ − 1</td><td>0000H / 3FFFH</td></tr>
+<tr><td>Memory size</td><td>2ᵐ bytes</td><td>16 KB</td></tr>
+<tr><td>Logical address size</td><td>segment + offset = 2n</td><td>16 bits (00H:00H to FFH:FFH)</td></tr>
+<tr><td>Max segment size</td><td>2ⁿ bytes (offset size)</td><td>256 bytes</td></tr>
+<tr><td>Physical from logical</td><td>Seg × 2^(m−n) + Offset</td><td>Seg × 2⁶ + Off</td></tr>
+<tr><td>Min / max data</td><td>from data bus width</td><td>16 lines: 0000H to FFFFH, 8000H to 7FFFH</td></tr></table></div>
+<p><b>Trap:</b> if the statement gives the max data (like 7FFFH), count its bits (15) to find the data bus width. Real 8086: shift 4 bits, <code>Seg × 10H + Off</code>.</p>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+
+<details><summary><span class="ttl">Partial overlap vs no overlap (placing CS or SS after DS)</span><span class="freq">4 of 6</span></summary><div class="body">
+<p class="seen">Mid-term 21 (twice), Final 24/25, Final 25/26</p>
+<div class="ans"><b class="l">Case a, no overlap</b>The next segment starts after the <b>full window</b> of the previous one (64 KB on the 8086, 2ⁿ bytes on a modified architecture).</div>
+<div class="ans"><b class="l">Case b, partial overlap</b>The next segment starts right after the <b>occupied part</b>, rounded <b>up</b> to the next multiple of 16 (or 2^(m−n)). Then new base = physical ÷ 16.</div>
+<div class="ans"><b class="l">Example (36-byte DS at the start, registers 8 bits, 10-bit address bus)</b>a) No overlap: SS starts at 256 = 100H, so 40H:00H (40H × 4 = 100H). b) Partial overlap: SS starts at 36 = 024H, so 09H:00H (09H × 4 = 24H). The overlap saves 220 bytes.</div>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+
+<details><summary><span class="ttl">Does a variable belong to a segment? Offset in that segment</span><span class="freq">3 of 6</span></summary><div class="body">
+<p class="seen">Test 1, Final 24/25, Final 25/26</p>
+<ol>
+<li>Physical address of the variable = <code>Seg × 10H + offset</code>.</li>
+<li>Segment covers <code>Seg × 10H</code> to <code>Seg × 10H + FFFFH</code>.</li>
+<li>Inside this range: yes, and <span class="key">new offset = physical − Seg × 10H</span>.</li>
+</ol>
+<div class="ans"><b class="l">Example (Test 1)</b>X at 0246H:0124H, size 0AH: end offset 012DH, physical 02584H to 0258DH. Segment 0240H covers 02400H to 133FFH, so yes. New offsets: 0184H to 018DH.</div>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+
+<details><summary><span class="ttl">Flags: possible or impossible (and flag values)</span><span class="freq">1 of 6, but 3 subjects</span></summary><div class="body">
+<p class="seen">Test 1 (all three subjects use the same three expressions)</p>
+<div class="ans"><b class="l">Impossible</b><code>OF ∩ CF ∩ SF = 1</code>. OF = 1 needs A7 = B7 (same sign). Two positives give CF = 0; two negatives give SF = 0.</div>
+<div class="ans"><b class="l">Possible</b><code>CF ∩ ZF ∩ PF ∩ OF</code>: A = B = 10000000 gives S = 0 with CF = ZF = PF = OF = 1.</div>
+<div class="ans"><b class="l">Possible</b><code>AF ∩ PF ∩ CF ∩ OF</code>: A = 10101000, B = 10001000 gives S = 00110000 with all four at 1.</div>
+<label class="done"><input type="checkbox"> Reviewed</label></div></details>
+</section>
+
+<section id="cs">
+<h2>Cheat sheet</h2>
+<p class="sub">Everything you need to recompute in the exam.</p>
+<div class="formula"><h3>Addresses</h3>Physical = Seg × 10H + Offset. End = start + size − 1. Next free = end + 1. Segment window = 64 KB.</div>
+<div class="formula"><h3>Sizes in hex</h3>1 KB = 400H, 1 MB = 100000H, 1 GB = 40000000H. A block of 16 KB = 4000H. Block k starts at k × block size.</div>
+<div class="formula"><h3>Data ranges (n bits)</h3>Unsigned: 0 to 2ⁿ − 1. Signed: −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1. Signed min = 80…0, signed max = 7F…F, unsigned max = FF…F.</div>
+<div class="formula"><h3>Memory map</h3>Address bus m bits gives 2ᵐ bytes. ROM at the bottom starts at 0. RAM size = total − ROM, and RAM start = ROM size.</div>
+<div class="formula"><h3>Performance</h3>CPI = Σ(nᵢ × cᵢ) / Σnᵢ. MIPS = f(MHz) / CPI. Time per instruction = CPI / f.</div>
+<div class="formula"><h3>Flags (A + B, or A − B as A + two’s complement of B)</h3>CF: carry out of the top bit. AF: carry from bit 3 to bit 4. SF: top bit of the result. OF: same-sign operands, different-sign result. PF: even number of 1s in the low byte. ZF: result is 0.</div>
+<div class="formula"><h3>Two’s complement</h3>Negative number: invert all bits, add 1. In hex: subtract each digit from F, add 1. Example: −5 = FBH.</div>
+</section>
+</main>
+<script>
+(function(){
+var tabs=document.querySelectorAll('nav button[data-tab]');
+tabs.forEach(function(b){b.addEventListener('click',function(){
+tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});
+document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.tab)});
+window.scrollTo(0,0)})});
+var boxes=document.querySelectorAll('label.done input'),prog=document.getElementById('prog');
+function upd(){var n=0;boxes.forEach(function(c){if(c.checked)n++});prog.textContent=n+' of '+boxes.length+' reviewed'}
+boxes.forEach(function(c){c.addEventListener('change',upd)});upd();
+})();
+</script>
+</body>
+</html>
